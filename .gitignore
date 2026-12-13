@@ -5,3 +5,4 @@ __pycache__/
 website/node_modules/
 website/.next/
 website/out/
+.env*
