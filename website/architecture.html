@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092f32">
+  <meta name="description" content="架构图有哪些种？从系统上下文、容器、组件到时序、数据流和部署，按读者问题选图，并核对 Joyally Image 与 Joyally Charts 的能力边界。">
+  <link rel="canonical" href="https://image.youngjunning.com/architecture.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <title>架构图有哪些种？怎样选图？· Joyally Image</title>
+</head>
+<body>
+  <header class="topbar"><div class="shell nav"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">∿</span> Joyally Image</a><nav class="navlinks" aria-label="主导航"><a href="/">首页</a><a href="#types">图种速查</a><a class="nav-cta" href="https://github.com/youngjunning/joyally-image">GitHub ↗</a></nav></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><span class="eyebrow">FIELD GUIDE · 架构可视化</span><h1>架构图有哪些种？<br>先问清它要回答什么。</h1><p class="lead">架构图不是一套固定图标。系统边界、职责分工、运行顺序、数据去向、部署位置，各自需要不同视角。下面是一份面向技术文章与方案的选图清单。</p><p class="author">俊宁 · 2026 年 12 月 · 按 C4、arc42 官方文档及 Joyally Skills 当前源码核对</p></div></section>
+    <div class="shell article"><aside class="toc" aria-label="文章目录"><a href="#first">从哪张开始</a><a href="#types">图种速查</a><a href="#c4">C4 的四层</a><a href="#other">运行与部署</a><a href="#support">Joyally 支持范围</a><a href="#practice">一篇文章怎样配图</a><a href="#sources">资料来源</a></aside>
+      <article class="article-body">
+        <p>一张图想同时解释“谁在用系统”“服务怎么拆”“请求怎么跑”“实例部署在哪”，读者通常要在多种线条里猜含义。更稳妥的办法是先写出读者的问题，再选一张能回答它的图。C4 把软件架构按系统上下文、容器、组件、代码逐层放大；动态与部署图补充运行和基础设施视角。<a href="https://c4model.com/diagrams">C4 官方图种说明</a>与 <a href="https://docs.arc42.org/section-5/">arc42 构建块视角</a>提供了可复核的参照。</p>
+        <h2 id="first">先画哪张？</h2><p>写技术方案时，我会先用<strong>系统关系图</strong>说清参与系统、交互和责任：谁发起、谁处理、谁提供数据，边界落在哪里。需要面向非技术读者解释产品时，先画系统上下文图；需要工程团队讨论拆分与依赖时，再画容器图。组件、时序和部署视角只在具体问题需要时加入。</p>
+        <div class="callout"><p><strong>一个实用判断：</strong>如果读者看完图仍不知道“谁调用谁”，补关系和方向；如果不知道“每块负责什么”，补职责和边界；如果不知道“先后发生什么”，换成时序或动态视角。</p></div>
+        <h2 id="types">按问题选图：一张速查表</h2>
+        <div class="table-scroll"><table><thead><tr><th>图种</th><th>主要回答</th><th>适合什么时候用</th></tr></thead><tbody>
+          <tr><td>系统上下文图</td><td>谁使用目标系统？它与哪些外部系统交互？</td><td>范围、参与方和对外责任尚未说清</td></tr>
+          <tr><td>系统关系图</td><td>谁调用谁、提供什么、哪条链路已接通？</td><td>跨系统方案、接口协作、责任划分</td></tr>
+          <tr><td>容器图</td><td>系统内有哪些应用、服务和数据存储？</td><td>讨论技术选型、运行单元和高层依赖</td></tr>
+          <tr><td>组件图</td><td>某个容器内部由哪些模块协作？</td><td>单个服务复杂，团队需要深入设计</td></tr>
+          <tr><td>代码／类图</td><td>组件由哪些类、接口或代码元素实现？</td><td>接口设计、复杂领域模型、代码级沟通</td></tr>
+          <tr><td>分层架构图</td><td>入口、能力、服务和数据各在哪一层？</td><td>解释职责分层和跨层约束</td></tr>
+          <tr><td>时序／动态图</td><td>一次请求按什么顺序穿过哪些单元？</td><td>登录、下单、异步回调、故障路径</td></tr>
+          <tr><td>数据流图</td><td>数据从哪来、如何变换、流向哪里？</td><td>同步、ETL、消息链路、隐私边界</td></tr>
+          <tr><td>部署图</td><td>实例在哪个环境、区域或节点运行？</td><td>运维、容灾、网络和基础设施讨论</td></tr>
+          <tr><td>状态／生命周期图</td><td>对象有哪些状态，什么事件触发转换？</td><td>订单、任务、发布、审批等状态逻辑</td></tr>
+          <tr><td>ER 图</td><td>实体、字段和关系怎样组织？</td><td>数据模型和存储设计</td></tr>
+        </tbody></table></div>
+        <p>这些名称来自不同方法，并不构成一套互斥分类。例如系统关系图可作为 C4 上下文或容器视角中的关系表达；分层图也可能是组件视角的组织方式。选图时先确定问题和范围，再决定表示法。</p>
+        <h2 id="c4">C4：从外到内的四层放大</h2>
+        <h3>1. 系统上下文图</h3><p>把目标系统放在中心，周围放用户和直接相关的外部系统。它适合让产品、业务和工程人员先对齐范围；此时不必塞入数据库、协议和机器。<a href="https://c4model.com/diagrams/system-context">C4：System context diagram</a></p>
+        <h3>2. 容器图</h3><p>放大目标系统，标出应用与数据存储，以及主要职责、技术选择和通信关系。这里的 “container” 指可运行应用或数据存储，不等同于 Docker 容器。<a href="https://c4model.com/diagrams/container">C4：Container diagram</a></p>
+        <h3>3. 组件图</h3><p>继续放大某个容器，解释它内部模块如何协作。只有当容器内部结构确实影响设计和维护时才需要画。<a href="https://c4model.com/diagrams/component">C4：Component diagram</a></p>
+        <h3>4. 代码图</h3><p>进一步落到类、接口等代码元素。它服务于细节设计，通常不是对外介绍系统的第一张图。<a href="https://c4model.com/diagrams/code">C4：Code diagram</a></p>
+        <h2 id="other">静态结构说不清时，补运行与部署视角</h2>
+        <p><strong>时序或动态图</strong>聚焦一次具体场景：例如用户提交订单后，API、队列和支付服务依次做了什么。C4 动态图用有序交互展示运行时协作，arc42 的运行视角也建议用场景解释系统行为。<a href="https://c4model.com/diagrams/dynamic">C4：Dynamic diagram</a> · <a href="https://docs.arc42.org/section-6/">arc42：Runtime view</a></p>
+        <p><strong>部署图</strong>把软件实例映射到生产、预发或开发环境中的基础设施。它回答“跑在哪儿”，不能用容器图里画一个云朵来代替。<a href="https://c4model.com/diagrams/deployment">C4：Deployment diagram</a> · <a href="https://docs.arc42.org/section-7/">arc42：Deployment view</a></p>
+        <p><strong>数据流、状态和 ER 图</strong>分别关注数据路径、状态转换和数据结构。它们是对系统说明的补充；当文章真正讨论这些问题时再画，图才不会沦为装饰。</p>
+        <h2 id="support">Joyally Image 支持到哪一步？</h2>
+        <p>Joyally Image 是图像资产 Skill：能制作架构图需要的<strong>无文字背景、氛围层或经批准的角色素材</strong>，也能处理文章中与架构图配套的插画、封面和图像格式。它的本地路线能完成转换、缩放、压缩、透明度与元数据检查；生成路线负责新的视觉内容。</p>
+        <p>结构化图的节点、标签、箭头、方向、边界和交互需要可编辑且可校验的语义源，因此由 <a href="https://github.com/youngjunning/joyally-skills/tree/main/skills/design/joyally-charts">Joyally Charts</a> 制作。其当前源码提供静态结构图、分层图、思维导图和多种类型化交互图；C4 系统上下文与容器视角有明确语义画像，组件、代码和部署视角仍需按事实单独核对，不能因为通用图能画出来就宣称符合某个标准。</p>
+        <div class="table-scroll"><table><thead><tr><th>需要的成品</th><th>当前路线</th><th>关键验收</th></tr></thead><tbody>
+          <tr><td>文章封面、插画、漫画、角色或图像处理</td><td>Joyally Image</td><td>像素、身份、尺寸、格式、来源与阅读尺寸</td></tr>
+          <tr><td>静态架构、关系、分层、思维导图</td><td>Joyally Charts；按需接收 Image 无字素材</td><td>节点与关系事实、布局、导出画面</td></tr>
+          <tr><td>可交互或可编辑的结构化图</td><td>Joyally Charts</td><td>类型化源、交互、键盘、窄屏和静态回退</td></tr>
+        </tbody></table></div>
+        <h2 id="practice">写一篇技术文章，怎样把两者用起来？</h2><p>先在文字里写清主张和事实，再给每张图一个明确问题。系统关系图讲责任和调用，时序图解释关键路径；如果需要让读者愿意进入主题，Joyally Image 做封面或概念插画。如果图面需要视觉氛围，它提供没有文字的背景，再由 Joyally Charts 放入确定性节点与连线。最后在文章实际阅读宽度检查文字、方向、图注与替代文本。</p>
+        <p>这也是 Joyally Image 的价值：让创作不止停在“生成一张图”，而是从用途、来源、可编辑元素到最终文件都有人负责。<a href="https://github.com/youngjunning/joyally-image">源码与安装说明在 GitHub</a>。</p>
+        <h2 id="sources">资料来源与口径</h2><ul class="source-list"><li><a href="https://c4model.com/diagrams">C4 model 官方图种索引</a>：四层静态视角及动态、部署图。</li><li><a href="https://docs.arc42.org/section-5/">arc42 Building block view</a>、<a href="https://docs.arc42.org/section-6/">Runtime view</a>、<a href="https://docs.arc42.org/section-7/">Deployment view</a>：结构、运行和部署分工。</li><li><a href="https://github.com/youngjunning/joyally-image/blob/main/SKILL.md">Joyally Image SKILL.md</a> 与 <a href="https://github.com/youngjunning/joyally-skills/tree/main/skills/design/joyally-charts">Joyally Charts 当前源码</a>：产品能力范围。能力随仓库版本变化，本页以 2026 年 12 月 13 日核对结果为准。</li></ul>
+      </article>
+    </div>
+  </main>
+  <footer class="footer"><div class="shell"><span>© 2026 俊宁 · Joyally Image · MIT License</span><div class="footer-links"><a href="/">返回首页</a><a href="https://youngjunning.com">youngjunning.com</a><a href="https://github.com/youngjunning/joyally-image">GitHub</a></div></div></footer>
+</body>
+</html>

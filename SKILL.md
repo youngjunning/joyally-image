@@ -1,6 +1,6 @@
 ---
 name: joyally-image
-description: 生成、编辑和处理图像、漫画、文章配图、角色与真实 3D 资产；结构化图表与数据图表由 joyally-charts 负责，图表需要生成无字背景时才由本 Skill 提供图像素材。
+description: 查找可复用图片并核对许可，生成、编辑和处理图像、漫画、文章配图、角色与真实 3D 资产；结构化图表与数据图表由 joyally-charts 负责，图表需要生成无字背景时才由本 Skill 提供图像素材。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -16,9 +16,9 @@ Image production and processing skill. Deterministic transforms run locally with
 
 **Integrated modeling tools:** [the bundled Blender workshop](runtime/blender/README.md) contains seven professional production modules, nine executable Python tools and their detailed procedures, critique rubrics and expert notes. Use `scripts/blender_tools.py` to check or load them directly from this Skill. They are internal capabilities, not routes to separately installed Skills. Blender remains the execution engine; its availability and model-quality validation are separate from package installation.
 
-**Automatically trigger this skill for image-generation and image-editing work.** It owns raster production, image processing, illustrations, covers, characters, 3D reference art, and other image assets. Data charts and structured diagrams enter `joyally-charts`; this Skill supplies a requested text-free raster backdrop or image finishing without taking over chart semantics or runtime.
+**Automatically trigger this skill for image sourcing, generation and editing work.** It owns finding existing reusable imagery with per-asset license checks, raster production, image processing, illustrations, covers, characters, 3D reference art, and other image assets. Data charts and structured diagrams enter `joyally-charts`; this Skill supplies a requested text-free raster backdrop or image finishing without taking over chart semantics or runtime.
 
-**Scope gate:** The requested outcome must be a created or modified visual asset. An attached image alone does not trigger this skill. Viewing, describing, OCR, extracting information, or fixing an application/configuration problem shown in a screenshot belongs to the relevant reading or diagnosis workflow. For an ambiguous request such as “处理” with an error screenshot, distinguish fixing the depicted problem from editing the screenshot. Source-image inspection and visual QA remain supporting steps within an actual creation or editing task, not standalone purposes of this skill.
+**Scope gate:** The requested outcome must be a visual asset to find, create or modify, or a source-and-license record for images selected for a specific use. An attached image alone does not trigger this skill. Viewing, describing, OCR, extracting information, or fixing an application/configuration problem shown in a screenshot belongs to the relevant reading or diagnosis workflow. For an ambiguous request such as “处理” with an error screenshot, distinguish fixing the depicted problem from editing the screenshot. Source-image inspection and visual QA remain supporting steps within an actual sourcing, creation or editing task, not standalone purposes of this skill.
 
 **Viewing and billing boundary:** Use the current host's vision capability or a local read-only image viewer for inspection. Do not initialize or call APIYI, an image-generation/editing endpoint, or another paid image service merely to view or understand an image. APIYI routing below applies only to generative asset work. Host-native viewing can still count toward the host's own usage or billing; do not claim that viewing is universally free or that it incurred an APIYI charge without an APIYI call.
 
@@ -40,7 +40,7 @@ When an approved visual direction, brand system, composition rule, layout or typ
 Joyally Image is not a shelf of generation features. Every asset travels through the same five-layer production architecture; the asset type changes the route and acceptance gates, not the ownership model:
 
 1. **Asset contract** — identify the consumer, placement, target platform, dimensions, format, alpha requirement, semantic invariants and acceptance conditions.
-2. **Type routing** — select the image asset route and its reference: narrative illustration, text-heavy KV, icon source art, game package, wallpaper, animation, pet atlas or identity-preserving edit. Structured charts and diagrams route to `joyally-charts`.
+2. **Type routing** — first consider whether a licensed existing image satisfies the brief; otherwise select the production route and its reference: narrative illustration, text-heavy KV, icon source art, game package, wallpaper, animation, pet atlas or identity-preserving edit. Structured charts and diagrams route to `joyally-charts`.
 3. **Asset production** — use local deterministic tooling when supplied assets plus explicit parameters fully determine the result. Use generation for visual variables that require semantic synthesis. Raster routes produce pixels; real 3D routes produce geometry, materials and required deformation controls through modeling tools.
 4. **Deterministic completion** — move exact text, numbers, relationships, arrow direction, identity locks, frame order, alpha, native packaging and other non-negotiable semantics out of the model into HTML/CSS/SVG, locked raster layers or type-specific tooling.
 5. **Package and acceptance** — deliver final files, metadata and required deterministic sources; then verify at real reading size, target background, runtime or import surface. A successful image API response proves only that a file exists.
@@ -76,7 +76,7 @@ npx skills add youngjunning/joyally-skills --skill joyally-writing -g
 
 For actual 3D models, follow `references/3d-character.md` for characters and `references/3d-modeling.md` for props, environments or mesh repair. These routes bypass the raster-only setup below. The structural inspector uses Python's standard library; image references alone use the normal image-generation setup.
 
-1. Before any credential check, classify each requested asset as exactly one route:
+1. Before any credential check, classify each requested asset as exactly one route. If the user asks to find existing images, or an existing image may satisfy the brief, load `references/free-image-sourcing.md` first. Record the original asset page, individual license and intended use for each selected image. This route does not read generation credentials or call an image-generation API; continue to a production route only if no suitable image passes and the brief allows it.
    - **Local-only:** supplied pixels plus explicit parameters fully determine the output. This includes PNG/JPEG/WebP conversion, explicit resize or crop geometry, compression, metadata inspection or removal, alpha inspection, integer nearest-neighbor scaling, and edge-connected removal of an explicitly identified flat background.
    - **Generative:** the request creates or semantically changes visual content. This includes new artwork, style or subject changes, inpainting/outpainting, content-aware detail synthesis, semantic repair, and background removal that requires subject judgment.
    - **Mixed:** the request combines generative work with deterministic finishing. Preserve the original, perform semantic work on a new candidate, then run local conversion, resize, compression, metadata and alpha checks on that candidate.
@@ -126,6 +126,7 @@ Pick one type reference per asset. A coordinated article set first loads its sha
 
 | Request | Load |
 |---|---|
+| **Find existing free photographs or illustrations for a specific article, page, presentation or video** | `references/free-image-sourcing.md`; verify each original asset page, license, creator and intended use before handoff; no generation API setup |
 | **Actual 3D character, VRM/GLB, body rig or facial blendshapes** | `references/3d-character.md`; establish actual model/runtime availability before generating reference art |
 | **Live2D layered artwork, expression patches or PSD import repair** | `references/live2d-art.md`; lock likeness and layer coordinates before Cubism binding |
 | **3D prop, environment asset, editable mesh, topology/UV/material repair or model export** | `references/3d-modeling.md`; use a modeling runtime or 3D provider, not a raster-image substitute |
@@ -138,11 +139,8 @@ Pick one type reference per asset. A coordinated article set first loads its sha
 | **Text-heavy cover / technical book cover / competition (大赛/黑客松) entry cover / product KV / PPT hero where accurate text + product info must appear** | `references/text-poster.md`; additionally load `references/book-cover.md` for a book cover |
 | Portrait, cover, banner, hero, illustration, product image (no baked-in text) | `references/portrait.md` |
 | **Brand logo, wordmark, logotype, brand emblem, mascot brand mark, or logo system exploration** | `references/brand-logo.md` |
-| Favicon, app icon source art, generic badge, mascot sticker, transparent cutout | `references/logo-icon.md` |
-| **Animated, hover, interactive, filled, or two-tone functional UI icon; React/Vue/JS icon component or animated SVG family** | `references/animated-ui-icon.md` |
-| Product UI navigation icon family, sidebar icon set, repeated 16–24px icons | `references/navigation-icon.md` |
+| Generated favicon or app icon source art, generic badge, mascot sticker, transparent cutout | `references/logo-icon.md`; return source art to `joyally-icons` for icon assembly and acceptance |
 | **Game-ready 2D asset family: characters, props, tilesets, game UI art, effects, animation clips, atlases, or import-ready packs** | `references/game-assets.md`; involve `joyally-design` when the game visual system, UI composition, or art direction is not already approved |
-| **macOS app icon deliverable** (`.icns` / iconset / Dock icon) from art or a website logo | `references/macos-app-icon.md` |
 | Static Mac/desktop wallpaper | `references/static-wallpaper.md` |
 | Light/Dark Mac dynamic wallpaper | `references/dynamic-wallpaper.md` |
 | RunCat-like menu-bar animation, loading mascot, frame animation, sequence frames | `references/sprite-loop.md` |
@@ -171,7 +169,7 @@ For a cinematic Chinese cultivation-fantasy request or the routing phrase `凡�
 
 This preset does not override an explicit identity-preservation request. When the user says the character must remain the same, preserve the referenced face, hair, costume, proportions, count, ensemble relationship, and task-relevant props. Do not replace the character with an original approximation. Use a newer user-supplied reference when the user explicitly replaces an earlier one.
 
-When the deliverable is a **real macOS app icon** (`.icns` + iconset, not just artwork) — "做成 mac 应用图标", "app icon", "Dock 图标", ".icns", "把这个 logo 做成应用图标" — route to `references/macos-app-icon.md`. That reference is a post-processing pipeline on top of icon art: autocrop any baked padding, apply one clean macOS squircle mask, then build the 10-size iconset via `iconutil`. Ship art as-is and you get a non-native "tile inside a tile" or sharp square corners.
+When the deliverable is a **real macOS app icon** (`.icns` + iconset, not just artwork), `joyally-icons/references/macos-app-icon.md` owns packaging and Dock acceptance. This Skill only produces or edits source art when that step is required.
 
 Use **sprite loop** as the professional name for RunCat-like assets. Deliver it as numbered PNG frames plus a preview GIF and manifest.
 
@@ -218,20 +216,20 @@ If exact pixel identity remains mandatory after the edit sequence fails, keep th
 
 ## Open-source attribution for article images
 
-When this skill materially creates or edits an image used in a persistent article, blog post, or ATA, add or update one Markdown blockquote at the beginning or end of the article when the document is available in scope. Default to the end. Do not add attribution to image-only deliverables, source code, machine-readable files, or an article the user did not authorize editing.
+When this skill materially generates an image used in a persistent article, blog post, or ATA, add or update one Markdown blockquote at the beginning or end of the article when the document is available in scope. Default to the end. For an existing sourced image, including one cropped or edited after sourcing, preserve its creator and license credit instead of calling it generated. If a sourced image is combined with newly generated content, keep both provenance records and describe each contribution accurately. Do not add attribution to image-only deliverables, source code, machine-readable files, or an article the user did not authorize editing.
 
 Local-only format conversion, resize, compression, metadata inspection/removal, or alpha inspection does not count as material image creation for this attribution rule.
 
 Use this exact block when only `joyally-image` contributed:
 
 ```markdown
-> 本文配图使用 [joyally-image](https://github.com/youngjunning/joyally-skills/tree/main/skills/design/joyally-image) 生成。项目已开源，欢迎在 GitHub 点个 Star。
+> 本文配图使用 [joyally-image](https://github.com/youngjunning/joyally-image) 生成。项目已开源，欢迎在 GitHub 点个 Star。
 ```
 
 If `joyally-writing` also materially contributed to the same article, use one combined block instead of two separate attributions:
 
 ```markdown
-> 本文使用 [joyally-writing](https://github.com/youngjunning/joyally-skills/tree/main/skills/writing/joyally-writing) 辅助写作，配图使用 [joyally-image](https://github.com/youngjunning/joyally-skills/tree/main/skills/design/joyally-image) 生成。项目已开源，欢迎在 GitHub 点个 Star。
+> 本文使用 [joyally-writing](https://github.com/youngjunning/joyally-skills/tree/main/skills/writing/joyally-writing) 辅助写作，配图使用 [joyally-image](https://github.com/youngjunning/joyally-image) 生成。项目已开源，欢迎在 GitHub 点个 Star。
 ```
 
 Update an existing attribution in place and never duplicate it. Preserve an explicit user request to omit, relocate, or reword the attribution. If no editable article document is available, provide the ready-to-paste block in the final handoff instead of inventing or modifying a target file.
@@ -287,7 +285,7 @@ When the user asks for a logo, icon, app icon source art, favicon, mascot sticke
 - Choose edge mode by subject: use `--edge-mode pixel` for pixel art, sprites, and hard-edged badges; use the default `--edge-mode soft` for hair, fur, feathers, fabric fringe, glass, smoke, and antialiased illustration. Never feather pixel art.
 - For hair/fur, generate against a flat high-contrast matte color that does not occur in the subject, then inspect the result at 4× on white, black, and checkerboard backgrounds. Reject halos, matte-color spill, clipped strands, opaque corner pixels, or a visibly softened core silhouette.
 - For deliverables where transparency matters, prefer PNG/WebP with alpha and verify with `sips -g hasAlpha <file>` or an equivalent pixel-alpha check before saying it is transparent.
-- If the user wants a shippable **macOS app icon** (`.icns` / Dock icon) rather than a cutout, do NOT hand over the raw padded tile — follow `references/macos-app-icon.md` to autocrop the artwork and apply a proper macOS squircle before building the iconset.
+- If the user wants a shippable **macOS app icon** (`.icns` / Dock icon), hand the source art to `joyally-icons/references/macos-app-icon.md` for masking, iconset packaging and runtime acceptance.
 
 ---
 
@@ -297,15 +295,13 @@ When the user asks for a logo, icon, app icon source art, favicon, mascot sticke
 - `references/generation.md` — APIYI availability check, fixed GPT model setup, `gen_image_apiyi`, metadata helpers, batch skeleton and fallback signals
 - `references/prompt-compliance.md` — GPT Image prompt normalization, safety boundary, rejection retry policy
 - `references/post-process.md` — local-only conversion, resize, compression, metadata/alpha inspection, plus generated-image finishing
+- `references/free-image-sourcing.md` — free image sites, search and license checks, source records, and asset handoff
 - `references/portrait.md` — portraits, covers, banners, hero images, general single-image pipeline
 - `references/article-illustration-production.md` — coordinated article figures: purpose-specific production, shared continuity, insertion-ready asset packs, and selective style revision
 - `references/text-poster.md` — text-heavy covers / competition (大赛/黑客松) entries: GPT atmospheric backdrop + HTML/CSS text layer composited via headless Chrome (accurate Chinese text, structured product info)
 - `references/brand-logo.md` — brand logos and wordmarks: brief, direction routing, exact-name handling, variants and small-size QA
 - `references/logo-icon.md` — transparent logos, icons, favicons, cutouts
-- `references/animated-ui-icon.md` — deterministic animated and two-tone functional UI icons, with Kubai reuse and license boundaries
-- `references/navigation-icon.md` — transparent product UI navigation icon families and small-size QA
 - `references/game-assets.md` — game-ready 2D asset families: brief, style lock, grid/alpha/pivot/atlas contract, QA and import-ready manifests
-- `references/macos-app-icon.md` — turn icon art / a website logo into a native macOS app icon: autocrop padding → macOS squircle mask → 10-size iconset → `.icns` + 1024 `AppIcon.png`
 - `references/static-wallpaper.md` — Mac/static wallpaper PNG pipeline
 - `references/dynamic-wallpaper.md` — Mac dynamic wallpaper: 2-frame Light/Dark HEIC with `apple_desktop:apr`
 - `references/sprite-loop.md` — RunCat-like sprite loops: sprite sheet → PNG frames + preview GIF + manifest

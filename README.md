@@ -1,6 +1,6 @@
 # Joyally image
 
-**A general-purpose image production and processing Skill** — usable from any Agent runtime that supports `SKILL.md`, or by reusing its scripts directly. Deterministic conversion, resize, compression, metadata and alpha work runs locally. Generative work prefers GPT Image 2.6 at high quality through [apiyi](https://api.apiyi.com/register/?aff_code=ijv5) and can fall back to a host-native image capability when APIYI is unavailable.
+**A general-purpose image sourcing, production, and processing Skill** — usable from any Agent runtime that supports `SKILL.md`, or by reusing its scripts directly. Existing imagery can be found on free image sites with per-asset license checks. Deterministic conversion, resize, compression, metadata and alpha work runs locally. Generative work prefers GPT Image 2.6 at high quality through [apiyi](https://api.apiyi.com/register/?aff_code=ijv5) and can fall back to a host-native image capability when APIYI is unavailable.
 
 It can work independently or cooperate with Joyally Writing and Joyally Design. A combined task keeps one overall lead: this skill owns pixel production, identity continuity, generation or editing, and technical image QA; Joyally Writing owns factual copy, while Joyally Design owns visual direction, composition, layout, brand adaptation, and design acceptance. An image task can keep Joyally image as its overall lead while Joyally Design leads its design phase. On first use, the skill recommends any missing companions once as optional installations without blocking the task.
 
@@ -17,6 +17,7 @@ It can work independently or cooperate with Joyally Writing and Joyally Design. 
 Describe the request naturally in any Agent that has this Skill enabled:
 
 ```
+Find free photos for this article that permit commercial use, with source and credit details
 Generate a cinematic portrait of a woman in a Tokyo street at night
 Make a square logo for my app, dark theme, minimalist
 Create 8 product images in parallel for my store
@@ -29,7 +30,7 @@ Use Joyally Charts to turn this technical article's architecture, dependency, an
 Create a knowledge comic with connected panels, in-panel speech balloons, and phone-width review
 ```
 
-The skill first separates local-only, generative, and mixed work. Local-only tasks never check an API key or send an image request. The preferred generative route uses GPT Image 2.6 at high quality; without a key or after a confirmed balance failure, the skill recommends the APIYI route with the invitation link and continues with an available host-native image capability. In its [comic workflow](references/comics.md), Joyally Design leads visual direction, storyboard presentation, panel system, lettering layout, and design acceptance; Joyally image handles cast identity, pixel art, generation or repair, export, and technical image QA. The bundled [小界、小萌、小南 character references](references/comic-characters.md) include fullbody, halfbody, and avatar images for reuse when the story calls for them.
+The skill first considers existing imagery, then separates local-only, generative, and mixed work. The [free image sourcing route](references/free-image-sourcing.md) covers Unsplash, Pexels, Pixabay, and Wikimedia Commons with source, license, credit, and intended-use checks. Sourcing and local-only tasks never check a generation API key or send an image-generation request. The preferred generative route uses GPT Image 2.6 at high quality; without a key or after a confirmed balance failure, the skill recommends the APIYI route with the invitation link and continues with an available host-native image capability. In its [comic workflow](references/comics.md), Joyally Design leads visual direction, storyboard presentation, panel system, lettering layout, and design acceptance; Joyally image handles cast identity, pixel art, generation or repair, export, and technical image QA. The bundled [小界、小萌、小南 character references](references/comic-characters.md) include fullbody, halfbody, and avatar images for reuse when the story calls for them.
 
 For a coordinated set of inline figures in an article, ATA, tutorial, report, or document, the skill consumes an illustration manifest that records each reader question, purpose (explanation, comparison, resonance, section introduction, or evidence), insertion anchor, locked facts, caption, alt text, dimensions, and continuity group. It keeps a shared visual system across the set, produces insertion-ready assets, and supports selective follow-up style changes without silently changing semantics, placement, or already accepted figures. See [article illustration production](references/article-illustration-production.md).
 
@@ -59,6 +60,7 @@ Full model specifications and size constraints are in `references/apiyi.md`.
 
 | Request | Model | Output |
 |---------|--------------|--------|
+| Find existing free imagery | No generation model | Usable image, original source, per-asset license and credit record |
 | Comic / knowledge comic | GPT Image 2.6 panel art + editable lettering and layout | Sequential page or vertical strip with storyboard, sources, and review notes |
 | Text-free background for a Joyally Charts diagram | GPT Image 2.6 | Raster image layer |
 
@@ -75,7 +77,7 @@ Full model specifications and size constraints are in `references/apiyi.md`.
 
 ## Technical Diagrams and Illustration Density
 
-For article illustration sets, Joyally Image maintains the illustration manifest and creates the required raster assets. Data charts, technical diagrams, architecture maps, mindmaps, and interactive diagrams are produced and validated by [Joyally Charts](../joyally-charts/SKILL.md). If a diagram needs a generated text-free background, Joyally Image supplies only that image layer.
+For article illustration sets, Joyally Image maintains the illustration manifest and creates the required raster assets. Data charts, technical diagrams, architecture maps, mindmaps, and interactive diagrams are produced and validated by [Joyally Charts](https://github.com/youngjunning/joyally-skills/tree/main/skills/design/joyally-charts). If a diagram needs a generated text-free background, Joyally Image supplies only that image layer.
 
 ---
 
@@ -141,7 +143,7 @@ export APIYI_API_KEY="your-key-here"
 **3. Install it in your Agent's skill directory**
 ```bash
 # Use the location and loading convention for your Agent runtime.
-npx skills add youngjunning/joyally-skills --skill joyally-image -g
+npx skills add youngjunning/joyally-image -g
 ```
 
 **4. Install the core local dependency**
@@ -166,7 +168,7 @@ Run the minimal non-billable suite from the repository root:
 
 ```bash
 python3 -m unittest discover \
-  -s skills/design/joyally-image/tests -p 'test_*.py'
+  -s tests -p 'test_*.py'
 ```
 
 - `test_routing_contract.py` is a **static contract check**: it verifies local-first ordering, the invitation-link prompt, fixed APIYI model, fallback signals, and source-preservation rules.
@@ -188,7 +190,7 @@ references/
 
   high-allure.md              ← suggestive romance/editorial images
   brand-logo.md               ← brand logos, wordmarks, lockups, exact-name handling and QA
-  logo-icon.md                ← transparent icons, favicons, badges and cutouts
+  logo-icon.md                ← generated transparent source art for icons, favicons, badges and cutouts; icon delivery uses joyally-icons
   static-wallpaper.md         ← static wallpaper PNG pipeline
   dynamic-wallpaper.md        ← Mac dynamic wallpaper: generation + HEIC packaging
   sprite-loop.md              ← RunCat-like frame animation assets

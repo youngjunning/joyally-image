@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092f32">
+  <meta name="description" content="Joyally Image：为 Agent 提供图像查找、生成、编辑和本地处理的完整流程。了解真实能力、安装方式和架构图协作边界。">
+  <link rel="canonical" href="https://image.youngjunning.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <title>Joyally Image · 把图像任务交付成可用资产</title>
+</head>
+<body>
+  <header class="topbar"><div class="shell nav">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">∿</span> Joyally Image</a>
+    <nav class="navlinks" aria-label="主导航"><a href="#capabilities">能力</a><a href="/architecture.html">架构图指南</a><a class="nav-cta" href="https://github.com/youngjunning/joyally-image">GitHub ↗</a></nav>
+  </div></header>
+  <main>
+    <section class="hero"><div class="shell hero-grid">
+      <div><span class="eyebrow">OPEN SOURCE · AGENT SKILL</span><h1>从一句想法，<br>到一份<em>能用的图像资产</em>。</h1>
+        <p class="lead">Joyally Image 把找图、生成、编辑、格式处理和成品验收串成一条流程。文章配图、漫画、角色、壁纸和产品素材，都能按实际用途交付。</p>
+        <div class="actions"><a class="button" href="https://github.com/youngjunning/joyally-image">查看源码与安装方式 ↗</a><a class="button secondary" href="#capabilities">了解能做什么 ↓</a></div>
+        <p class="hero-note">MIT 开源 · 作者：俊宁 · 独立维护于 GitHub</p>
+      </div>
+      <div class="artboard" role="img" aria-label="湖色风景中叠放两张图像制作卡片，表示从构思到可交付资产">
+        <div class="sun"></div><div class="hill back"></div><div class="hill front"></div>
+        <div class="art-card"><span class="art-label">01 · BRIEF</span><span class="art-glyph" aria-hidden="true">✦</span><span class="art-caption">确定用途、尺寸与风格</span></div>
+        <div class="art-card two"><span class="art-label">02 · ASSET</span><span class="art-glyph" aria-hidden="true">◈</span><span class="art-caption">生成、修整、验收、交付</span></div>
+      </div>
+    </div></section>
+    <section id="capabilities" class="section tinted"><div class="shell">
+      <h2 class="section-title">一套流程，覆盖常见图像工作</h2><p class="section-copy">每种任务有自己的输出格式和检查项。能用已有素材和本地工具完成的步骤先走本地；需要创作视觉内容时再进入生成流程。</p>
+      <div class="grid-3">
+        <article class="feature"><span class="num">01</span><h3>找图与来源核对</h3><p>为文章查找现成图片，逐张记录原图页面、许可、署名和预期用途。素材来源能追溯，发布前能复核。</p></article>
+        <article class="feature"><span class="num">02</span><h3>生成与编辑</h3><p>制作插画、封面、漫画画格、角色、Logo 概念图和产品素材；按身份、文本和画面目标做有边界的修订。</p></article>
+        <article class="feature"><span class="num">03</span><h3>确定性收尾</h3><p>转换 WebP、裁切缩放、检查透明度与元数据；精确文案和不可变元素交给可编辑图层或本地工具处理。</p></article>
+      </div>
+    </div></section>
+    <section class="section"><div class="shell split">
+      <div><span class="eyebrow">HOW IT WORKS</span><h2 class="section-title">成品要进入哪儿，决定怎样做图。</h2><p class="section-copy">同一张视觉稿，放在手机文章、产品页面或桌面壁纸里，尺寸、透明度、文字和验收方式都不同。Joyally Image 先锁定资产用途，再选择路线。</p><a class="button secondary" href="https://github.com/youngjunning/joyally-image/blob/main/SKILL.md">阅读完整 Skill ↗</a></div>
+      <div class="route-list"><div class="route"><b>输入</b><span>读者、放置位置、尺寸、格式、必须保留的事实或身份</span></div><div class="route"><b>生产</b><span>已有素材、本地处理、生成式创作，按任务选择</span></div><div class="route"><b>完成</b><span>精确文字、导出格式、透明度、来源与阅读尺寸检查</span></div></div>
+    </div></section>
+    <section class="section tinted"><div class="shell">
+      <span class="eyebrow">ARCHITECTURE DIAGRAMS</span><h2 class="section-title">架构图该画什么？先看读者要回答什么。</h2>
+      <p class="section-copy">系统上下文图讲边界，容器图讲应用和数据存储，时序图讲运行过程，部署图讲落点。Joyally Image 能制作图示里的无字氛围素材；节点、连线、方向、文字与可交互图由 Joyally Charts 负责。</p>
+      <div class="story"><article class="story-card"><small>阅读指南</small><h3>架构图的种类与用途</h3><p>按问题选图：谁参与、如何分工、怎样调用、数据如何流转、实例运行在哪儿。</p><a href="/architecture.html">打开架构图盘点 →</a></article><article class="story-card"><small>真实边界</small><h3>图像素材 × 结构化图示</h3><p>需要可核对的关系和文字时，使用确定性图示源。需要氛围、质感或角色时，Joyally Image 提供独立图像层。</p><a href="https://github.com/youngjunning/joyally-skills/tree/main/skills/design/joyally-charts">了解 Joyally Charts ↗</a></article></div>
+    </div></section>
+    <section class="section"><div class="shell split"><div><h2 class="section-title">安装后，从一个具体任务开始。</h2><p class="section-copy">将公开仓库安装到支持 SKILL.md 的 Agent 运行时，或直接复用本地脚本。图像生成服务是可选项；纯本地处理无需图像 API。</p></div><div class="callout"><p><strong>例子：</strong>“把这张 PNG 转成 WebP，宽度设为 1200 像素，保留原图并检查导出尺寸。”<br><br><strong>再试：</strong>“为这篇文章规划三张风格一致的正文配图，列出插入位置、图注和替代文本。”</p></div></div></section>
+    <section class="quote-band"><div class="shell"><div><h2>把图像当成资产交付，而不只是一张结果图。</h2><p>源码、方法、示例与问题反馈都在独立仓库维护。</p></div><a class="button" href="https://github.com/youngjunning/joyally-image">访问 GitHub ↗</a></div></section>
+  </main>
+  <footer class="footer"><div class="shell"><span>© 2026 俊宁 · Joyally Image · MIT License</span><div class="footer-links"><a href="/architecture.html">架构图指南</a><a href="https://youngjunning.com">youngjunning.com</a><a href="https://github.com/youngjunning/joyally-image">GitHub</a></div></div></footer>
+</body>
+</html>
