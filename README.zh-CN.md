@@ -1,5 +1,7 @@
 # Joyally image
 
+本仓库是 Joyally Image 的独立维护源。[公开站点](https://image.youngjunning.com/)承接产品介绍与[架构图指南](https://image.youngjunning.com/architecture.html)。`youngjunning/joyally-skills` 中的旧副本在迁移期间仍可访问；新的 Image 改动在本仓库维护。
+
 **通用图像查找、生产与处理 Skill** — 可接入支持 `SKILL.md` 的 Agent 运行时或直接复用其脚本。现成配图可从免费图片站点查找并逐张核验来源许可；格式转换、尺寸缩放、压缩、元数据与透明度检查在本地确定性完成；生成式任务优先通过 [apiyi](https://api.apiyi.com/register/?aff_code=ijv5) 使用 GPT Image 2.6 高质量模式，APIYI 不可用时可降级到宿主内置图像能力。
 
 它可独立完成图像任务，也可与 Joyally Writing 和 Joyally Design 协作。联合任务只设一个整体主导 Skill：Joyally image 负责像素落成、角色身份连续性、生图/改图和图像技术验收；文稿事实由 Joyally Writing 负责，视觉方向、构图、版式、品牌与审美验收由 Joyally Design 负责。图像任务可继续由 Joyally image 主导整体交付，其中的设计阶段由 Joyally Design 主导。使用本 Skill 时，会对缺失的另两个技能给出一次可选安装建议。
